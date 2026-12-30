@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* double-click helper */ if (location.protocol == 'file:') location.replace('standalone/index.html' + location.hash);</script>
+<title>Sourav Tiwari</title>
+<meta name="claude:search" content="Interactive 3D portfolio and services page for full-stack and AI/ML developer Sourav Tiwari with a multiverse and sorcery theme. Scrolling flies through crystal portals into fifteen differently coloured universes. An AI guide called Wisp shows projects and drafts a brief, and Game mode opens Rift Runners, a 3D flying shooter with original heroes. Built with Three.js and GSAP; a personal website, freelancer site or CV.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@400..800&display=swap">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header><a href="#top">Sourav</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav><button id="play" class="b">Game mode</button></header>
+<div id="dock"><button id="jump" hidden>Next universe</button><button id="wisp-open" aria-expanded="false" aria-controls="wisp"><i class="orb"></i>Ask Wisp</button></div>
+
+<main>
+<section class="st" id="top" data-st="0">
+  <div class="in">
+    <h1 aria-label="Sourav Tiwari"><span aria-hidden="true">Sourav</span><span aria-hidden="true">Tiwari</span></h1>
+    <p><b>Full-stack and AI/ML developer.</b> I build scalable MERN apps, AI systems, and automation tools that take repetitive work off people's hands.</p>
+    <p class="row"><a class="btn b" href="#projects">See the projects</a><a class="btn" href="#services">Hire me</a></p>
+  </div>
+  <p id="hint" hidden></p>
+</section>
+
+<section class="st" id="about" data-st="1"><div class="panel">
+  <h2>A student of many crafts</h2>
+  <p>I'm a B.Tech student in Computer Science and IT at Sagar Institute of Research and Technology, Bhopal, graduating in 2027.</p>
+  <p>I work across MERN web apps and AI/ML systems in Python. Right now I'm learning cloud, DevOps and deeper AI integration, and I'm glad to collaborate on full-stack apps, AI agents and open source.</p>
+  <dl class="facts"><div><dt>8.20</dt><dd>CPI out of 10, B.Tech</dd></div><div><dt>88.4%</dt><dd>12th grade, PCM</dd></div><div><dt>96.99%</dt><dd>10th grade</dd></div></dl>
+</div></section>
+
+<section class="st" id="experience" data-st="2"><div class="panel">
+  <h2>Three internships</h2>
+  <ol class="jobs">
+    <li><time>September 2026 to present</time><h3>AI/ML and Software Development Intern</h3><p>Government of India organisation. Development, debugging, testing and backend work with databases, APIs and secure engineering practices.</p></li>
+    <li><time>July to September 2026</time><h3>Full Stack Development Intern</h3><p>Coding Arena. Responsive React, Node.js, Express and MongoDB apps with REST APIs and JWT auth.</p></li>
+    <li><time>March to June 2026</time><h3>ML and Backend Developer Intern</h3><p>Coding Arena. Built 15+ REST endpoints and cut average response time by 25%. Raised prediction accuracy by 20% across five classification pipelines.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="projects" data-st="3"><div>
+  <div class="top"><h2 id="pcount">Projects</h2><div class="row" id="filters" role="group" aria-label="Filter projects"></div></div>
+  <ul id="plist"></ul>
+</div></section>
+
+<div id="pstations"></div>
+
+<section class="st" id="services" data-after="0"><div class="panel">
+  <h2>What I can build for you</h2>
+  <div id="svc" role="group" aria-label="Services"></div>
+  <p id="svc-text"></p>
+  <p id="svc-inc" class="dim"></p>
+  <p><a id="svc-proof" href="#top"></a></p>
+  <p class="row"><a class="btn b" href="#start">Start a project</a></p>
+</div></section>
+
+<section class="band" id="start" data-after="1"><div>
+  <h2>Start a project</h2>
+  <div class="two">
+    <ol id="process"></ol>
+    <form id="brief" novalidate>
+      <p id="b-draft" class="w" hidden>Wisp drafted this for you. Check it, add your name and email, then send it.</p>
+      <label>Your name<input id="b-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="b-email" name="email" type="email" autocomplete="email" required></label>
+      <label class="w">What do you need?<select id="b-service" name="service"></select></label>
+      <label class="w">Tell me about the project<textarea id="b-goal" name="goal" rows="5" required placeholder="Who is it for, and what should visitors be able to do?"></textarea></label>
+      <label>Timeline (optional)<input id="b-time" name="time"></label>
+      <label>Budget (optional)<input id="b-budget" name="budget"></label>
+      <p class="row w"><button class="b" type="submit">Email this brief</button><button type="button" id="b-copy">Copy brief</button><button type="button" id="b-wisp">Write it with Wisp</button></p>
+      <p id="b-msg" class="w" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="st" id="skills" data-after="1"><div class="panel">
+  <h2>42 skills in orbit</h2>
+  <p>Six rings, one planet per skill. Pick a ring to name its planets.</p>
+  <div id="groups"></div>
+</div></section>
+
+<section class="st" id="achievements" data-after="2"><div class="panel">
+  <h2>Won along the way</h2>
+  <ol class="wins">
+    <li><b>2026</b><div><h3>SolveExpo, 3rd runner-up</h3><p>Presented a web project to 50+ judges</p></div></li>
+    <li><b>2025</b><div><h3>Smart India Hackathon finalist</h3><p>Selected from 10,000+ national entries</p></div></li>
+    <li><b>2025</b><div><h3>YUKTI and Anveshana semifinalist</h3><p>Two national innovation competitions</p></div></li>
+    <li><b>2025</b><div><h3>Microsoft Learn Student Ambassador</h3><p>Taught 100+ learners across 5+ workshops</p></div></li>
+    <li><b>2025</b><div><h3>Google Cloud Arcade</h3><p>10+ cloud labs and several skill badges</p></div></li>
+    <li><b>2024</b><div><h3>Research paper in IJAR</h3><p>Published and presented at an international conference</p></div></li>
+  </ol>
+  <p class="dim">Also NPTEL certified in Machine Learning (2026) and Java (2025).</p>
+</div></section>
+
+<section class="st" id="contact" data-after="3"><div class="panel">
+  <h2>Open a portal to me</h2>
+  <p>I'm always open to new projects, creative ideas and chances to collaborate. I'm based in Bhopal, Madhya Pradesh.</p>
+  <p><a class="mail" href="mailto:sourav688tiwari@gmail.com">sourav688tiwari@gmail.com</a></p>
+  <p class="row"><button id="copy" class="btn b">Copy email</button><a class="btn" href="https://github.com/saurav688/Portfolio/blob/main/public/resume.pdf" target="_blank" rel="noopener">Open resume</a></p>
+  <p class="row" style="gap:4px 22px"><a href="https://github.com/saurav688" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/sourav-tiwari-328bb1277/" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/Saurav_688/" target="_blank" rel="noopener">LeetCode</a><a href="#top">Back to the first universe</a></p>
+  <p class="dim">© 2026 Sourav Tiwari</p>
+</div></section>
+</main>
+
+<aside id="wisp" role="dialog" aria-label="Wisp, AI guide" hidden>
+  <div class="wh"><i class="orb"></i><b>Wisp</b><span>AI guide to Sourav's work</span><button id="wisp-close" aria-label="Close Wisp">Close</button></div>
+  <div id="wisp-log" role="log" aria-live="polite" tabindex="0"></div>
+  <div id="wisp-chips"></div>
+  <form id="wisp-form"><input id="wisp-input" aria-label="Message Wisp" placeholder="Ask about work or your project" maxlength="600" autocomplete="off"><button class="b" type="submit" id="wisp-send">Send</button></form>
+  <p class="note">AI can be wrong. Please don't share private details.</p>
+</aside>
+
+<div id="game" role="dialog" aria-modal="true" aria-label="Rift Runners game" hidden>
+  <div id="g-hud" hidden>
+    <div class="gl"><div id="g-hearts" role="img"></div><div id="g-power"><i></i></div><span id="g-ptext"></span></div>
+    <div class="gc"><b id="g-place"></b><div id="g-way"><i></i></div></div>
+    <div class="gr"><b id="g-score">0</b><span id="g-skills"></span></div>
+  </div>
+  <p id="g-toast" role="status"></p>
+  <button id="g-special" class="b" hidden></button>
+  <div id="g-tools"><button id="g-sound" aria-pressed="true">Sound on</button><button id="g-pause">Pause</button><button id="g-exit">Exit game</button></div>
+  <div id="g-menu"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
